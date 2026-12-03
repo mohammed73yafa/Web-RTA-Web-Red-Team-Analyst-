@@ -124,7 +124,7 @@ After identifying the suspected administrator username from the event informatio
 I tested SQL Injection in the login form using the following payload:
 
 ```sql
-admin' OR 1=1--
+notatypicalsysadmin' OR 1=1--
 ```
 
 The application accepted the manipulated input and granted access to the administrator dashboard.
