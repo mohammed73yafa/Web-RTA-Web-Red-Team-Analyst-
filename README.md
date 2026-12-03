@@ -68,7 +68,7 @@ The first step was performing directory and endpoint enumeration using **Gobuste
 Command used:
 
 ```bash
-gobuster dir -u http://TARGET:PORT -w /usr/share/wordlists/dirb/common.txt
+gobuster dir -u http://TARGET:PORT -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt
 ```
 
 The scan revealed several interesting endpoints, including:
