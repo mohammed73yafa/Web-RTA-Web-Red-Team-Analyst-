@@ -196,8 +196,167 @@ These credentials were important for the next stage of the examination.
 
 **End of current Web Application 01 documentation.**
 
-### Web Application 02
-Practical testing methodology, vulnerability analysis, exploitation steps, and supporting screenshots.
+# Web Application 02
+
+## 1. Reconnaissance – Login Endpoint Discovery
+
+After moving to the second target application, navigating to its root URL returned a `404 Not Found` response.
+
+Since the root page did not reveal any useful functionality, I performed directory enumeration using **Gobuster** to discover hidden endpoints.
+
+Command used:
+
+```bash
+gobuster dir -u http://TARGET:PORT -w /usr/share/wordlists/dirb/common.txt
+```
+
+The scan revealed an interesting endpoint:
+
+```text
+/client/login
+```
+
+This endpoint was the answer to **Question 14**.
+
+![WebApp 02 Gobuster Scan](webapp02-gobuster.png)
+
+## 2. OAuth Authentication Flow
+
+After discovering the login endpoint, I accessed the client application and found an option labeled:
+
+**Login with OAuth**
+
+Clicking this option initiated the OAuth authorization flow and redirected me to:
+
+```http
+GET /oauth/authorize?client_id=client_1337&redirect_url=http://TARGET:PORT/client/authorize_callback&scope=read
+```
+
+While inspecting the authorization request, I identified two important parameters:
+
+- `client_id`: The value was `client_1337`, which answered **Question 15**.
+- `scope`: Initially set to `read`.
+
+I then modified the scope parameter:
+
+```http
+scope=admin
+```
+
+This was the first step in testing OAuth scope manipulation.
+
+![OAuth Authorization Request](oauth-authorization.png)
+
+## 3. Client Authentication – Credential Reuse
+
+After modifying the authorization request, the application redirected me to:
+
+```text
+/oauth/userlogin
+```
+
+This page requested a username and password.
+
+I used the credentials discovered during the SSRF exploitation in Web Application 01.
+
+After submitting the credentials, the application redirected me to the OAuth consent page.
+
+This demonstrated how credentials obtained from the first application could be used to authenticate to the second application.
+
+## 4. OAuth Scope Manipulation
+
+The application displayed a consent page showing the requested permissions.
+
+The request initially contained:
+
+```http
+GET /oauth/consent?client_id=client_1337&scope=read
+```
+
+I modified the `scope` parameter again:
+
+```http
+scope=admin
+```
+
+The consent page then displayed:
+
+```text
+Client client_1337 requests scopes: admin
+```
+
+I clicked **Allow** to continue.
+
+The application subsequently sent a POST request:
+
+```http
+POST /oauth/consent?client_id=client_1337&scope=read
+```
+
+I modified the scope parameter in this request as well:
+
+```http
+scope=admin
+```
+
+After forwarding the modified request, the application redirected me to the OTP verification page:
+
+```text
+/oauth/otp
+```
+
+![OAuth Admin Scope Consent](oauth-consent.png)
+
+## 5. OTP Brute Force – Burp Suite Intruder
+
+The OTP verification page requested a three-digit verification code.
+
+Based on the input field, I identified that the expected code consisted of three digits.
+
+I used **Burp Suite Intruder** to automate testing of the possible OTP values.
+
+### Intruder Configuration
+
+The attack was configured as follows:
+
+| Setting | Value |
+|---|---|
+| Payload Position | OTP Parameter |
+| Payload Type | Numbers |
+| Number Range | 100–999 |
+| Total Possible Values | 900 |
+
+I configured Intruder to generate numbers from `100` to `999` and monitored the server responses.
+
+During the attack, one of the responses returned HTTP status code:
+
+```http
+HTTP/1.1 302 Found
+```
+
+This different response indicated a potentially valid OTP.
+
+I used the corresponding code in the application's OTP verification page.
+
+![Burp Suite Intruder OTP Attack](otp-intruder.png)
+
+## 6. Administrator Dashboard Access
+
+After submitting the valid OTP, the application successfully completed the OAuth authentication flow and redirected me to the administrator dashboard.
+
+From the dashboard, I navigated to the admin panel and explored the available user information.
+
+I located the user named **Bob**, whose financial information was displayed in the administrative interface.
+
+This allowed me to identify the information requested in **Question 16**:
+
+**What is Bob's Credit Card number?**
+
+![Administrator Dashboard](webapp02-admin.png)
+
+---
+
+**End of Web Application 02 documentation.**
 
 ---
 
