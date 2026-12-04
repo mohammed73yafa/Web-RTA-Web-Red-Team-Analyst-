@@ -211,6 +211,7 @@ flag:x:1001:1001:Not there yet Seek out client and go for login:/tmp:/bin/false
 
 The account description contained a clear hint guiding the next step toward the client login endpoint (/client/login) in Web Application 02:
 
+```
 
 ## 5. SSRF – Check Outage
 
