@@ -1,4 +1,4 @@
-# 🛡️ Web-RTA | Web Red Team Analyst
+# Web-RTA | Web Red Team Analyst
 
 
 <div align="center">
@@ -198,45 +198,18 @@ The following payload was submitted through the Update Event functionality:
 ```
 
 ![XXE Payload](xxe-payload.png)
-
 ### Exploitation Result
 
-The application processed the external entity and returned the contents of the server's `/etc/passwd` file inside the event's XML response.
-
-This confirmed that the application was vulnerable to XXE and allowed local file disclosure.
+The application processed the external entity and returned the contents of the server's `/etc/passwd` file inside the event's XML response, confirming an XXE vulnerability and local file disclosure.
 
 ![XXE Response - Retrieved /etc/passwd](xxe-passwd.png)
 
-
-
-Among the returned system accounts, I found the following entry:
+Among the returned entries, I found the following line, which served as the **flag and the answer to Question 10**:
 
 ```text
 flag:x:1001:1001:Not there yet Seek out client and go for login:/tmp:/bin/false
-```
 
-This entire line was the **flag and the answer to Question 10**.
-
-It also contained an important hint in the account description:
-
-```text
-Not there yet Seek out client and go for login
-```
-
-This hint guided me toward the client login endpoint in Web Application 02.
-
-
-
-The account name was `flag`, while its description contained the message:
-
-```text
-Not there yet Seek out client and go for login
-```
-
-The message indicated that the next step was to look for a client login endpoint in the second web application.
-
-This clue later guided me toward discovering `/client/login` in Web Application 02.
-
+The account description contained a clear hint guiding the next step toward the client login endpoint (/client/login) in Web Application 02:
 
 
 ## 5. SSRF – Check Outage
@@ -256,7 +229,7 @@ http://127.0.0.1:8000/health
 ```
 
 This indicated that the application was interacting with an internal service.
-
+```
 ### SSRF Testing
 
 I navigated to the `Fetch Status` section and located the `Service URL` input field and the `Fetch Secret` button.
