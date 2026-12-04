@@ -183,13 +183,25 @@ This confirmed that the application was vulnerable to XXE and allowed local file
 
 ![XXE Response - Retrieved /etc/passwd](xxe-passwd.png)
 
+
+
 Among the returned system accounts, I found the following entry:
 
 ```text
 flag:x:1001:1001:Not there yet Seek out client and go for login:/tmp:/bin/false
 ```
 
-This entry contained an important clue.
+This entire line was the **flag and the answer to Question 10**.
+
+It also contained an important hint in the account description:
+
+```text
+Not there yet Seek out client and go for login
+```
+
+This hint guided me toward the client login endpoint in Web Application 02.
+
+
 
 The account name was `flag`, while its description contained the message:
 
@@ -264,29 +276,31 @@ These credentials were important for the next stage of the examination.
 
 **End of current Web Application 01 documentation.**
 
+
+
 # Web Application 02
 
 ## 1. Reconnaissance – Login Endpoint Discovery
 
 After moving to the second target application, navigating to its root URL returned a `404 Not Found` response.
 
-Since the root page did not reveal any useful functionality, I performed directory enumeration using **Gobuster** to discover hidden endpoints.
+Instead of performing directory enumeration, I followed the clue discovered during the XXE exploitation in Web Application 01:
 
-Command used:
+`Not there yet Seek out client and go for login`
 
-```bash
-gobuster dir -u http://TARGET:PORT -w /usr/share/wordlists/dirb/common.txt
-```
-
-The scan revealed an interesting endpoint:
+Based on this hint, I navigated to the following endpoint:
 
 ```text
 /client/login
 ```
 
-This endpoint was the answer to **Question 14**.
+The endpoint revealed the client login page and provided the starting point for exploring the application's authentication flow.
 
-![WebApp 02 Gobuster Scan](webapp02-gobuster.png)
+This was the answer to **Question 14**.
+
+![Client Login Page](webapp02-login.png)
+
+
 
 ## 2. OAuth Authentication Flow
 
