@@ -73,7 +73,7 @@ The certification evaluates practical skills in identifying and exploiting web a
 - OAuth Misconfigurations
 - OTP Security
 
-## 🛠️ Tools Used
+##  Tools Used
 
 - **Burp Suite** – Intercepting and analyzing HTTP requests.
 - **JWT Editor** – Inspecting and manipulating JWT tokens through Burp Suite.
