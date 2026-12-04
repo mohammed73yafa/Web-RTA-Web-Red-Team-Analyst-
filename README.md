@@ -322,7 +322,7 @@ The endpoint revealed the client login page and provided the starting point for 
 
 This was the answer to **Question 14**.
 
-![Client Login Page](webapp02-login.png)
+
 
 
 
