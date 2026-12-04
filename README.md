@@ -135,57 +135,6 @@ This demonstrated an SQL Injection vulnerability in the authentication mechanism
 
 ---
 
-4. XXE – XML External Entity Injection
-
-After gaining access to the administrator dashboard, I explored the available functionality and discovered an Update Event feature.
-
-The event information was structured in XML format. An example of the event data was:
-
-<event>
-  <title>Masquerade Ball</title>
-  <description>Super Fun Event</description>
-  <happening_at>2051-12-31 10:00</happening_at>
-  <visibility>user</visibility>
-</event>
-
-Since the application processed XML input, I investigated whether its XML parser was vulnerable to XML External Entity (XXE) Injection.
-
-XXE Payload
-
-I modified the XML document by adding a DOCTYPE declaration and defining an external entity pointing to /etc/passwd.
-
-The following payload was submitted through the Update Event functionality:
-
-<?xml version="1.0"?>
-<!DOCTYPE event [
-  <!ENTITY xxe SYSTEM "file:///etc/passwd">
-]>
-<event>
-  <title>&xxe;</title>
-  <description>Super Fun Event</description>
-  <happening_at>2051-12-31 10:00</happening_at>
-  <visibility>user</visibility>
-</event>
-
-Exploitation Result
-
-The application processed the external entity and returned the contents of the server's /etc/passwd file inside the event's XML response.
-
-This confirmed that the application was vulnerable to XXE and allowed local file disclosure.
-
-Among the returned system accounts, I found the following entry:
-
-flag:x:1001:1001:Not there yet Seek out client and go for login:/tmp:/bin/false
-
-This entry contained an important clue.
-
-The account name was flag, while its description contained the message:
-
-Not there yet Seek out client and go for login
-
-The message indicated that the next step was to look for a client login endpoint in the second web application.
-
-This clue later guided me toward discovering /client/login in Web Application 02.
 
 
 ## 4. SSRF – Check Outage
