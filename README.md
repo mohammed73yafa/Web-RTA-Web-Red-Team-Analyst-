@@ -1,32 +1,56 @@
 # 🛡️ Web-RTA | Web Red Team Analyst
 
-<p align="center">
-  <img src="https://img.shields.io/badge/CyberWarFare%20Labs-Web--RTA-00C853?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Exam-Practical-111111?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Approach-Black--Box-111111?style=for-the-badge" />
-</p>
 
-<p align="center">
-  <b>Web Application Penetration Testing</b>
-  <br>
-  Practical Examination Write-up
-</p>
+<div align="center">
+
+# 🕷️ WEB-RTA
+### Web Red Team Analyst
+
+**Web Application Penetration Testing | Practical Exam Write-up**
+
+<img src="https://img.shields.io/badge/CyberWarFare_Labs-Web--RTA-00C853?style=for-the-badge" />
+<img src="https://img.shields.io/badge/Exam-Practical-111111?style=for-the-badge" />
+<img src="https://img.shields.io/badge/Methodology-Black--Box-111111?style=for-the-badge" />
+
+</div>
+
+```text
+                 /\                 /\
+                /  \    .---.       /  \
+               /    \  /     \     /    \
+              /      \/  🕷️  \/      \
+             /       / \     / \       \
+            /_______/___\___/___\_______\
+```
+
+## About This Project
+
+This repository documents my practical experience and technical findings during the **Web Red Team Analyst (Web-RTA)** certification examination by **CyberWarFare Labs**.
+
+The examination involved performing black-box penetration testing against two web applications, focusing on identifying, analyzing, and exploiting real-world web application security vulnerabilities.
+
+Throughout the assessment, I explored different attack surfaces, investigated authentication mechanisms, analyzed HTTP requests and responses, and documented the exploitation process and findings.
+
+The write-up covers practical techniques commonly encountered in **Web Application Security, Web Penetration Testing, and Red Team Operations**.
 
 ---
 
-## 🏆 Certification
+##  Certification
 
 Successfully completed the **Web Red Team Analyst (Web-RTA)** certification offered by **CyberWarFare Labs**.
 
-The certification focuses on practical web application penetration testing using a black-box approach, where candidates assess web applications, identify security weaknesses, and exploit vulnerabilities.
+The certification evaluates practical skills in identifying and exploiting web application vulnerabilities through a black-box testing methodology.
 
 <p align="center">
-  <img src="certificate.png" alt="Web-RTA Certificate" width="750"/>
+  <img src="certificate.png" alt="CyberWarFare Labs Web-RTA Certification" width="750"/>
 </p>
+
+
+
 
 ---
 
-## 🎯 Exam Overview
+##  Exam Overview
 
 | Category | Details |
 |---|---|
@@ -37,7 +61,7 @@ The certification focuses on practical web application penetration testing using
 | Target Applications | 2 Web Applications |
 
 
-## 🔍 Topics Covered
+##  Topics Covered
 
 - Web Application Reconnaissance
 - Authentication and Authorization
@@ -57,7 +81,7 @@ The certification focuses on practical web application penetration testing using
 
 ---
 
-## 📑 Write-up Contents
+##  Write-up Contents
 
 # Web Application 01
 
@@ -440,18 +464,41 @@ This allowed me to identify the information requested in **Question 16**:
 
 **End of Web Application 02 documentation.**
 
----
-
-## ⚠️ Disclaimer
-
-This write-up is intended for educational purposes and documents my experience during the Web-RTA certification examination.
-
-All testing activities were conducted within the authorized CyberWarFare Labs examination environment.
-
-Sensitive information, credentials, and exact flag values are not disclosed.
 
 ---
 
-<p align="center">
-  <b>Reconnaissance | Exploitation | Analysis | Documentation</b>
-</p>
+##  Disclaimer
+
+This repository is intended for educational and knowledge-sharing purposes.
+
+All security testing and exploitation activities documented in this write-up were performed within the authorized CyberWarFare Labs Web-RTA examination environment.
+
+No unauthorized systems were targeted.
+
+---
+
+##  About Me
+
+**Mohammed Sami**
+
+Cybersecurity student , interested in Web Application Security, Penetration Testing, and Red Team Operations.
+
+I enjoy discovering security vulnerabilities, analyzing web applications, performing practical security assessments, and documenting my technical journey.
+
+Currently focused on strengthening my skills in offensive security and web penetration testing.
+
+###  Connect With Me
+
+- **LinkedIn:** [Mohammed Sami](https://www.linkedin.com/in/mohammedyafa/)
+- **GitHub:** [mohammed73yafa](https://github.com/mohammed73yafa/)
+
+---
+
+<div align="center">
+
+### 🕷️ Keep Learning. Keep Hacking. Keep Exploring.
+
+**Reconnaissance | Exploitation | Analysis | Documentation**
+
+</div>
+
